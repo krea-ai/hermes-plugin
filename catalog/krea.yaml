@@ -1,0 +1,21 @@
+# Draft entry for NousResearch/hermes-agent: plugin-catalog/krea.yaml
+# Replace `sha` with the full commit of this repository being submitted.
+# Nous maintainers set the tier; a vendor submission starts as community.
+name: krea
+title: Krea
+repo: https://github.com/krea-ai/hermes-plugin
+sha: 0000000000000000000000000000000000000000
+version: "0.1.0"
+description: "Generate, edit and enhance images, video, 3D and audio on your Krea account. Portable Agent Plugins v1 package (plugin.json + mcp.json + skills/) connecting Hermes to Krea's hosted MCP at https://api.krea.ai/mcp (Streamable HTTP, browser OAuth), with four skills: krea (setup, approvals, credits), krea-generate, krea-marketing and krea-motion. Disclosure: hosted-only connector with no local code; every tool call sends its arguments, including prompts and uploaded files, to api.krea.ai and acts on the signed-in Krea account. Generations spend Krea credits. The tool set is served by Krea at runtime and is not covered by the pinned sha. plugin.json sets extensions.com.nousresearch.hermes.servers.krea.trust: untrusted, so Hermes asks before every call that is not read-only and refuses them in unattended runs. Some bundled marketing and motion workflows tell the agent to run ffmpeg locally when it is installed, and one describes an optional ElevenLabs API call that needs the user's own key. No mcp-remote, no local credentials, no self-updater."
+maintainer: Krea AI
+tier: community
+category: tools
+docs_url: https://www.krea.ai/mcp
+requires_hermes: ">=0.21.6"
+readme: true
+platforms: []
+capabilities:
+  provides_tools: []
+  provides_hooks: []
+  provides_middleware: []
+  requires_env: []

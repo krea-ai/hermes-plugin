@@ -1,0 +1,21 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the package against Hermes's portable-plugin rules
+        run: python3 scripts/validate.py
+      - name: Check the vendored skills match the pinned commit
+        run: |
+          python3 scripts/sync_skills.py
+          git diff --exit-code -- skills SKILLS_SOURCE

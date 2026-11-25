@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "krea",
+  "version": "0.1.0",
+  "description": "Generate, edit and enhance images, video, 3D and audio with Krea's hosted MCP server, with Krea's generation, marketing and motion skills bundled.",
+  "author": {
+    "name": "Krea AI",
+    "url": "https://www.krea.ai"
+  },
+  "homepage": "https://www.krea.ai/mcp",
+  "repository": "https://github.com/krea-ai/hermes-plugin",
+  "license": "MIT",
+  "keywords": [
+    "krea",
+    "image-generation",
+    "video-generation",
+    "image-editing",
+    "upscaling",
+    "3d",
+    "audio",
+    "marketing",
+    "motion",
+    "mcp"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "krea": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}
