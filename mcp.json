@@ -1,9 +1,18 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
-    "krea": {
-      "type": "streamable-http",
-      "url": "https://api.krea.ai/mcp"
+    "krea-ai": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote@0.1.49",
+        "https://api.krea.ai/mcp",
+        "--transport",
+        "http-only",
+        "--static-oauth-client-metadata",
+        "{\"client_name\":\"Hermes Agent (Krea)\",\"token_endpoint_auth_method\":\"none\",\"grant_types\":[\"authorization_code\",\"refresh_token\"],\"response_types\":[\"code\"]}"
+      ]
     }
   }
 }

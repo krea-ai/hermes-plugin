@@ -6,16 +6,17 @@ license: MIT
 
 # Krea in Hermes
 
-Krea is a creative AI suite: image, video, 3D and audio generation, editing and enhancement across many models. This plugin connects Hermes to Krea's hosted MCP server, named `krea`, and bundles Krea's workflow skills. Every tool call runs on the user's own Krea account.
+Krea is a creative AI suite: image, video, 3D and audio generation, editing and enhancement across many models. This plugin connects Hermes to Krea's hosted MCP server, named `krea-ai`, and bundles Krea's workflow skills. Every tool call runs on the user's own Krea account.
 
-Use the connected `krea` MCP tools only. Read tool names and input fields from the schemas in the current session; the server's tool set changes over time, so never invent a tool or a field.
+Use the connected `krea-ai` MCP tools only. Read tool names and input fields from the schemas in the current session; the server's tool set changes over time, so never invent a tool or a field.
 
 ## If the Krea tools are missing
 
-The server needs a one-time browser sign-in to Krea. When no `krea` tools are listed, or a call fails as unauthorized:
+The server runs through a small local bridge (`mcp-remote`, started with `npx`), which opens a browser window for a one-time Krea sign-in the first time it connects. When no `krea-ai` tools are listed, or a call fails as unauthorized:
 
-1. Ask the user to run `hermes mcp login krea` in a terminal on the machine running Hermes, or to press Authorize on the server in Hermes Desktop or the dashboard, and finish the Krea sign-in in the browser.
-2. Have them run `/reload-mcp` or start a new session.
+1. Check that Node.js 20.18.1 or newer and `npx` are installed on the machine running Hermes. Without them the server cannot start.
+2. Ask the user to finish the Krea sign-in in the browser window that opened. If no window opened, have them run `/reload-mcp` or start a new session, which starts the bridge again.
+3. If sign-in keeps failing, have them delete the saved sign-in under `~/.mcp-auth` and reconnect.
 
 Do not ask for a Krea password or API key in chat, and do not fall back to another image or video tool while claiming the result came from Krea. The setup guide is at https://www.krea.ai/mcp.
 
@@ -41,9 +42,9 @@ Reference images, video and audio must be Krea-hosted before they are used in a 
 
 ## Which skill next
 
-- `krea:krea-generate`: images, video, edits, enhancement, LoRA training and model choice. Load it before anything past the simplest one-shot request.
-- `krea:krea-marketing`: product photos, packaging, marketplace image sets, static and video ads, campaign key visuals.
-- `krea:krea-motion`: product and brand motion, reveal films, logo stings, loops.
+- `krea-ai:krea-generate`: images, video, edits, enhancement, LoRA training and model choice. Load it before anything past the simplest one-shot request.
+- `krea-ai:krea-marketing`: product photos, packaging, marketplace image sets, static and video ads, campaign key visuals.
+- `krea-ai:krea-motion`: product and brand motion, reveal films, logo stings, loops.
 
 Those skills were written for several agents. Where one mentions reconnecting through Cursor or Codex, use the Hermes steps above instead.
 

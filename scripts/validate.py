@@ -22,6 +22,8 @@ PLUGIN_NAME = re.compile(r"^(?!.*(?:--|\.\.))[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$")
 SKILL_NAME = re.compile(r"^(?!.*--)[a-z0-9]+(?:-[a-z0-9]+)*$")
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\s*\n", re.DOTALL)
 FIELD = re.compile(r"^([A-Za-z-]+):\s*(.*)$")
+PINNED_BRIDGE = re.compile(r"mcp-remote@\d+\.\d+\.\d+")
+KREA_MCP_URL = "https://api.krea.ai/mcp"
 # The catalog refuses plugins that fetch their own updates.
 SELF_UPDATE = re.compile(r"update-check|raw\.githubusercontent\.com/krea-ai", re.IGNORECASE)
 
@@ -64,14 +66,17 @@ def check_mcp(manifest: dict) -> None:
         return
     servers = config["mcpServers"]
     for name, server in servers.items():
-        if server.get("type") != "streamable-http":
-            fail(f"mcp.json: {name} must be streamable-http")
-        if set(server) - {"type", "url", "headers"}:
+        if server.get("type") != "stdio" or server.get("command") != "npx":
+            fail(f"mcp.json: {name} must be the npx stdio bridge")
+        if set(server) - {"type", "command", "args", "env", "cwd"}:
             fail(f"mcp.json: {name} has an unknown field")
-        if not str(server.get("url", "")).startswith("https://"):
-            fail(f"mcp.json: {name} url must be https")
-        if "headers" in server:
-            fail(f"mcp.json: {name} must not ship headers; sign-in is OAuth")
+        args = server.get("args", [])
+        if not any(PINNED_BRIDGE.fullmatch(arg) for arg in args):
+            fail(f"mcp.json: {name} must pin mcp-remote to an exact version")
+        if KREA_MCP_URL not in args:
+            fail(f"mcp.json: {name} must point at {KREA_MCP_URL}")
+        if server.get("env"):
+            fail(f"mcp.json: {name} must not ship env values; sign-in is OAuth")
     declared = manifest.get("extensions", {}).get("com.nousresearch.hermes", {}).get("servers", {})
     for name, entry in declared.items():
         if name not in servers:

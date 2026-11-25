@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "krea",
-  "version": "0.1.0",
+  "name": "krea-ai",
+  "version": "0.2.0",
   "description": "Generate, edit and enhance images, video, 3D and audio with Krea's hosted MCP server, with Krea's generation, marketing and motion skills bundled.",
   "author": {
     "name": "Krea AI",
@@ -25,7 +25,7 @@
   "extensions": {
     "com.nousresearch.hermes": {
       "servers": {
-        "krea": {
+        "krea-ai": {
           "trust": "untrusted"
         }
       }
